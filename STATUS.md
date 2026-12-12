@@ -1,4 +1,4 @@
-# 상태 — 2026-12-12
+# 상태 — 2026-12-13
 
 ## 끝난 것
 
@@ -10,7 +10,11 @@
 - 표면: 웹(배포됨), CLI, MCP 서버.
 - 배포: https://garim-theta.vercel.app (현재 로컬 엔진 모드 — 키 없음).
 - 문서: README / SUBMISSION / DEMO_SCRIPT / REVIEW-redteam / assets(visibility, onboarding).
-- git 저장소 초기화 + 커밋 2개 (로컬). 원격 없음.
+- git 저장소 초기화 + 커밋 5개 (로컬, `docs/` 데모 문서 포함). 원격 없음.
+- **데모 영상 완성**: `video/garim-demo-1m58.mp4` (1:58, 1080p30, 7.1MB). 실화면 + 실제
+  CLI/MCP 출력, 한국어 AI 내레이션 + 영문 자막. 제작·재현 방법은 `MEDIA.md`.
+- 제출 요건 재확인(2026-12-13): 저장소 링크 + 데모 영상(URL) 필수, 영상 길이 제한 없음,
+  AI 음성 금지 규정 없음. 폼·문안·키 발급 절차는 `handoffs/🤖-terminal-3-영상-제출-준비/DORAHACKS-SUBMIT.md`.
 
 ## 남은 것 (우선순위 순)
 
@@ -25,7 +29,8 @@
    → Vercel env 에 `T3N_API_KEY` 추가 후 재배포 → `/api/status` `configured:true`.
 2. **GitHub 공개 저장소 + 푸시** (사용자 결정). 저장소는 커밋되어 있고 그대로 올리면 된다.
    `GITHUB_PUSH_TOKEN`이 vault에 있으니 승인되면 그 토큰으로 푸시 가능.
-3. **데모 영상 촬영** (`DEMO_SCRIPT.md`, 2:30). 키가 먼저 오면 TEE 배지가 실화면으로 찍힌다.
+3. **데모 영상 호스팅** — 파일은 완성. DoraHacks 폼이 URL을 받으므로 YouTube(일부 공개)
+   또는 Drive 업로드 승인 필요. 키 발급 후에는 배지 장면만 다시 찍으면 된다.
 4. **가시성 실행** (`assets/visibility-pack.md`): TG 글 → X 스레드 → 한국어 글.
 5. **트랙션**: 개발자 2~5명 온보딩 (`assets/onboarding.md`). 각자 키 = 각자 DID.
 6. **DoraHacks 제출**: 로그인 필요. 필드: BUIDL 이름/설명(SUBMISSION.md), GitHub 링크, 데모 영상 링크.

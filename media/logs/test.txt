@@ -1,0 +1,11 @@
+ok 10 - large document stays linear and under the contract size cap
+ok 11 - cli: check exits 1 when personal data is present
+ok 12 - cli: check exits 0 on clean text
+ok 13 - cli: redact writes a masked file with nothing left
+ok 14 - cli: scan from stdin
+ok 15 - cli: doctor reports the enclave as unconfigured without a key
+ok 16 - mcp: initialize, list tools, and call garim_redact over stdio
+ok 17 - wasm: the built contract imports no egress interface
+# tests 17
+# pass 17
+# fail 0

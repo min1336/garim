@@ -1,0 +1,31 @@
+[1m./docs/2026-12_근로계약서.txt[0m
+[33m[1m가린 사본으로만 공유하세요[0m  [2m(위험도 96/100 · local)[0m
+[2m고유식별정보가 포함되어 있습니다. 원본은 외부 AI·메신저에 붙여넣지 마세요.[0m
+
+  [1m주민등록번호[0m 1건
+  [1m계좌번호[0m 1건
+  [1m성명[0m 1건
+  [1m주소[0m 2건
+  [1m사업자등록번호[0m 1건
+  [1m전화번호[0m 1건
+  [1m이메일[0m 1건
+
+[2m마스킹 검증 1회 · 잔여 0건[0m
+[34maudit[0m [2mkind=csv policy=standard findings=8 residual=0 passes=1 score=96 cats=[rrn=1,account=1,name=1,address=2,bizno=1,phone=1,email=1][0m
+[1m./docs/고객응대_로그.txt[0m
+[33m[1m가린 사본으로만 공유하세요[0m  [2m(위험도 64/100 · local)[0m
+[2m고유식별정보가 포함되어 있습니다. 원본은 외부 AI·메신저에 붙여넣지 마세요.[0m
+
+  [1m전화번호[0m 3건
+  [1m카드번호[0m 1건
+  [1m계좌번호[0m 1건
+
+[2m마스킹 검증 1회 · 잔여 0건[0m
+[34maudit[0m [2mkind=message policy=standard findings=5 residual=0 passes=1 score=64 cats=[phone=3,card=1,account=1][0m
+[1m./docs/주간회의_메모.txt[0m
+[32m[1m그대로 공유해도 됩니다[0m  [2m(위험도 0/100 · local)[0m
+[2m탐지된 개인정보가 없습니다.[0m
+
+[2m탐지된 항목 없음[0m
+[34maudit[0m [2mkind=unknown policy=standard findings=0 residual=0 passes=1 score=0 cats=[][0m
+__EXIT__=1

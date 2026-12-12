@@ -3,7 +3,9 @@
 **Project:** 가림 (Garim) — a TEE-bound privacy gate for AI agents and the people who feed them
 **Live:** https://garim-theta.vercel.app
 **Repo:** https://github.com/min1336/garim *(public push pending — see "What is not done yet")*
-**Demo video:** to be recorded from `DEMO_SCRIPT.md` (2:30)
+**Demo video:** `video/garim-demo-1m58.mp4` — 1:58, 1080p30, real screen captures +
+real CLI/MCP output, Korean narration with English subtitles (see `MEDIA.md`).
+Hosting link pending: DoraHacks takes the video as a URL.
 **License:** Apache-2.0 · **Solo developer:** 김민혁 (min1336)
 
 ---
@@ -114,6 +116,16 @@ a Korean write-up on the 법적 리스크 framing, and onboarding sessions with 
 3. **Day 6–9** — public X thread + TG post + Korean write-up; answer every comment; ship the
    `--policy strict` mode and PDF parsing if the feedback asks for it.
 4. **Day 10–12** — submission packaging, numbers from `getActivityLog` on the tenant, final video.
+
+## Submission requirements (verified on the event page, 2026-12-13)
+
+| Requirement | Value |
+| --- | --- |
+| Repository link | required — GitHub/GitLab/Bitbucket |
+| Demo video | required — supplied as a **URL** on DoraHacks, no length limit in the rules |
+| AI narration / TTS | not restricted; the only AI caution is submitting AI-written code with no real execution or adoption |
+| Judging | Traction 80% (credits consumed across unique DIDs + dashboard proof), Visibility 20% |
+| Deadline | 2026-12-24 15:59 UTC = 2026-12-25 00:59 KST |
 
 ## What is not done yet (stated up front)
 
