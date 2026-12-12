@@ -10,3 +10,5 @@ tee/contract/target/
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+video/
