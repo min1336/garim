@@ -9,7 +9,11 @@ T3N key is not issued yet), and every terminal line is real output from this
 repository — `sed`/`grep` on `tee/contract/wit/world.wit`, `npm test`
 (17/17, including `ok 17 - wasm: the built contract imports no egress interface`),
 `npx tsx cli/garim.ts check ./docs/*.txt` (exit 1, captured with ANSI colours), and a
-real MCP `tools/call garim_redact` round-trip over stdio.
+real MCP `tools/call garim_redact` round-trip over stdio. Two on-screen
+presentations are abridged for legibility and labelled as such: the MCP block shows the
+request text and the `content[0].text` / `audit` values pulled out of the real
+JSON-RPC response, and the CI scene notes that two of the three files behave the same
+way instead of printing all 31 output lines.
 
 | Time | Scene | Source |
 | --- | --- | --- |
@@ -17,7 +21,7 @@ real MCP `tools/call garim_redact` round-trip over stdio.
 | 0:13–0:41 | Employment contract → masked copy; "what survives" legend | live site run of the 근로계약서 sample |
 | 0:41–0:53 | Where it ran: `로컬 엔진 실행` badge + `TEE 키가 없어 로컬 엔진으로 실행` | live site result panel |
 | 0:53–1:09 | `world.wit` has no HTTP import, then the wasm test | real terminal |
-| 1:09–1:31 | CI gate `exit=1`, then the MCP tool call | real terminal |
+| 1:09–1:31 | CI gate `exit=1`, then the MCP tool call | real terminal (`logs/check.ansi`, live MCP round-trip) |
 | 1:31–1:50 | CSV customers, then the detection-rules table | live site |
 | 1:50–1:58 | End card, `garim-theta.vercel.app` | live site |
 
