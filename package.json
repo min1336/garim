@@ -1,0 +1,32 @@
+{
+  "name": "garim",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Garim (가림) — TEE-bound PII gate: redact Korean personal data inside a Terminal 3 enclave before it reaches an AI model",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:parity": "node --import tsx tests/parity.ts",
+    "cli": "tsx cli/garim.ts",
+    "register": "tsx scripts/register-contract.ts",
+    "bootstrap": "tsx scripts/bootstrap.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "mcp": "tsx mcp/server.ts"
+  },
+  "dependencies": {
+    "@terminal3/t3n-sdk": "^5.47.1",
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

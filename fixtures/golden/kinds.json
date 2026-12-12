@@ -1,0 +1,42 @@
+[
+  {
+    "name": "payroll",
+    "text": "급여명세서\n실수령액 2,850,000원\n4대보험 및 소득세 공제 내역",
+    "doc_kind": "payroll"
+  },
+  {
+    "name": "contract",
+    "text": "근로계약서\n갑과 을은 다음과 같이 체결한다.",
+    "doc_kind": "contract"
+  },
+  {
+    "name": "csv",
+    "text": "고객명,연락처,이메일\n홍길동,010-1234-5678,hong@example.com",
+    "doc_kind": "csv"
+  },
+  {
+    "name": "invoice",
+    "text": "세금계산서\n공급가액 1,000,000\n부가세 100,000",
+    "doc_kind": "invoice"
+  },
+  {
+    "name": "message",
+    "text": "[문자 내역]\n2026-12-11 14:02 발신 010-9876-5432",
+    "doc_kind": "message"
+  },
+  {
+    "name": "resume",
+    "text": "이력서\n경력: 3년\n학력: 대졸",
+    "doc_kind": "resume"
+  },
+  {
+    "name": "plain",
+    "text": "안녕하세요. 내일 봬요.",
+    "doc_kind": "unknown"
+  },
+  {
+    "name": "one_line_contacts",
+    "text": "연락처 010-1234-5678 주소 서울특별시 강남구 테헤란로 152",
+    "doc_kind": "unknown"
+  }
+]

@@ -1,0 +1,118 @@
+[
+  {
+    "name": "rrn_and_phone",
+    "policy": "standard",
+    "text": "신청인 홍길동(900101-1234567) 연락처 010-1234-5678 로 연락 주세요.",
+    "findings": [
+      { "category": "name", "masked": "홍**", "valid": true },
+      { "category": "rrn", "masked": "900101-1******", "valid": false },
+      { "category": "phone", "masked": "010-****-5678", "valid": true }
+    ],
+    "masked_text": "신청인 홍**(900101-1******) 연락처 010-****-5678 로 연락 주세요."
+  },
+  {
+    "name": "luhn_card",
+    "policy": "standard",
+    "text": "카드 4111-1111-1111-1111 로 결제되었습니다.",
+    "findings": [{ "category": "card", "masked": "****-****-****-1111", "valid": true }],
+    "masked_text": "카드 ****-****-****-1111 로 결제되었습니다."
+  },
+  {
+    "name": "business_number",
+    "policy": "standard",
+    "text": "사업자등록번호 123-45-67890 으로 발행합니다.",
+    "findings": [{ "category": "bizno", "masked": "123-**-*****", "valid": false }],
+    "masked_text": "사업자등록번호 123-**-***** 으로 발행합니다."
+  },
+  {
+    "name": "email_address",
+    "policy": "standard",
+    "text": "회신은 kim@example.co.kr 로 부탁드립니다.",
+    "findings": [{ "category": "email", "masked": "k***@e***.co.kr", "valid": true }],
+    "masked_text": "회신은 k***@e***.co.kr 로 부탁드립니다."
+  },
+  {
+    "name": "seoul_address",
+    "policy": "standard",
+    "text": "주소: 서울특별시 강남구 테헤란로 152",
+    "findings": [{ "category": "address", "masked": "서울특별시 강남구 ***", "valid": true }],
+    "masked_text": "주소: 서울특별시 강남구 ***"
+  },
+  {
+    "name": "seoul_address_strict",
+    "policy": "strict",
+    "text": "주소: 서울특별시 강남구 테헤란로 152",
+    "findings": [{ "category": "address", "masked": "서울특별시 ***", "valid": true }],
+    "masked_text": "주소: 서울특별시 ***"
+  },
+  {
+    "name": "vehicle",
+    "policy": "standard",
+    "text": "입차 차량 12가3456 확인 바랍니다.",
+    "findings": [{ "category": "vehicle", "masked": "12가****", "valid": true }],
+    "masked_text": "입차 차량 12가**** 확인 바랍니다."
+  },
+  {
+    "name": "passport",
+    "policy": "standard",
+    "text": "여권번호 M12345678 사본 첨부했습니다.",
+    "findings": [{ "category": "passport", "masked": "M******78", "valid": true }],
+    "masked_text": "여권번호 M******78 사본 첨부했습니다."
+  },
+  {
+    "name": "driver_license",
+    "policy": "standard",
+    "text": "면허번호 11-22-123456-78 제출.",
+    "findings": [{ "category": "driver", "masked": "11-**-******-78", "valid": true }],
+    "masked_text": "면허번호 11-**-******-78 제출."
+  },
+  {
+    "name": "bank_account",
+    "policy": "standard",
+    "text": "입금 계좌는 110-123-456789 입니다.",
+    "findings": [{ "category": "account", "masked": "***-***-**6789", "valid": false }],
+    "masked_text": "입금 계좌는 ***-***-**6789 입니다."
+  },
+  {
+    "name": "clean_text",
+    "policy": "standard",
+    "text": "오늘 회의는 3시에 시작합니다. 안건은 내년 예산입니다.",
+    "findings": [],
+    "masked_text": "오늘 회의는 3시에 시작합니다. 안건은 내년 예산입니다."
+  },
+  {
+    "name": "mixed_join",
+    "policy": "standard",
+    "text": "성명: 김민혁\n연락처: 010-9876-5432\n이메일: min@garim.app\n주소: 경기도 성남시 분당구 판교로 100",
+    "findings": [
+      { "category": "name", "masked": "김**", "valid": true },
+      { "category": "phone", "masked": "010-****-5432", "valid": true },
+      { "category": "email", "masked": "m***@g***.app", "valid": true },
+      { "category": "address", "masked": "경기도 성남시 ***", "valid": true }
+    ],
+    "masked_text": "성명: 김**\n연락처: 010-****-5432\n이메일: m***@g***.app\n주소: 경기도 성남시 ***"
+  },
+  {
+    "name": "csv_name_column",
+    "policy": "standard",
+    "text": "고객명,연락처,이메일,주소,차량번호\n홍길동,010-1234-5678,hong@example.com,서울특별시 강남구 테헤란로 152,12가3456",
+    "findings": [
+      { "category": "name", "masked": "홍**", "valid": true },
+      { "category": "phone", "masked": "010-****-5678", "valid": true },
+      { "category": "email", "masked": "h***@e***.com", "valid": true },
+      { "category": "address", "masked": "서울특별시 강남구 ***", "valid": true },
+      { "category": "vehicle", "masked": "12가****", "valid": true }
+    ],
+    "masked_text": "고객명,연락처,이메일,주소,차량번호\n홍**,010-****-5678,h***@e***.com,서울특별시 강남구 ***,12가****"
+  },
+  {
+    "name": "name_label_not_comma",
+    "policy": "standard",
+    "text": "담당자: 홍길동 / 이메일 hong@example.com",
+    "findings": [
+      { "category": "name", "masked": "홍**", "valid": true },
+      { "category": "email", "masked": "h***@e***.com", "valid": true }
+    ],
+    "masked_text": "담당자: 홍** / 이메일 h***@e***.com"
+  }
+]

@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.vercel/
+out/
+.tmp/
+*.log
+.env
+.env.local
+tee/contract/target/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
