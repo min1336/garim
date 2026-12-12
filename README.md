@@ -129,6 +129,8 @@ npx tsx scripts/smoke.ts
 
 `bootstrap.ts` prints the tenant DID, registers `z:<tid>:garim`, creates the private `garim_stats` map readable/writable only by that contract id, and is safe to re-run (a re-registration moves the map ACL to the new contract id).
 
+Registration is metered: the node quotes **10,000 credits** for one contract registration. The claim page's self-serve test credits cover it; if Terminal 3 handed out a campaign code for this grant, enter it there to get the larger grant.
+
 For the web deployment, set `T3N_API_KEY` (and optionally `T3N_ENV`) as Vercel environment variables; `/api/status` then reports `configured: true` and every run is executed in the enclave.
 
 ---

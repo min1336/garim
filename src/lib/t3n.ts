@@ -95,7 +95,9 @@ async function connect(): Promise<Conn> {
     });
     await client.handshake();
     const did = await client.authenticate(createEthAuthInput(address));
-    const tenant = new TenantClient({ t3n: client, tenantDid: did.value, environment: e });
+    // `baseUrl` is required by every control-plane call (maps, contracts, me).
+    // Without it the SDK refuses with "requires config field(s): baseUrl".
+    const tenant = new TenantClient({ t3n: client, tenantDid: did.value, environment: e, baseUrl: NODE_URLS[e] });
     return { client, tenant, tenantDid: did.value, contract: contractName(did.value) };
   })().catch((err) => {
     connecting = null;

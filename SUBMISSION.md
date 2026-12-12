@@ -3,7 +3,7 @@
 **Project:** 가림 (Garim) — a TEE-bound privacy gate for AI agents and the people who feed them
 **Live:** https://garim-theta.vercel.app
 **Repo:** https://github.com/min1336/garim *(public push pending — see "What is not done yet")*
-**Demo video:** `assets/demo.mp4` (script: `DEMO_SCRIPT.md`)
+**Demo video:** to be recorded from `DEMO_SCRIPT.md` (2:30)
 **License:** Apache-2.0 · **Solo developer:** 김민혁 (min1336)
 
 ---
@@ -68,6 +68,12 @@ registered. Everything else in the product is ordinary engineering on top of tha
 The second claim: **the same rules run in two languages and cannot drift.** `fixtures/golden/*.json`
 is checked by the TypeScript engine (`npm test`) and by the Rust contract (`cargo test`). If they
 ever disagree about what a 주민등록번호 is, CI fails before a user sees it.
+
+The third: **the client path is verified against the live testnet**, not just typed. With a throwaway
+key the SDK completes the trust-anchor check, handshake and SIWE-style login against `testnet`,
+producing a real `did:t3n:…`; the tenant control plane then accepts the registration request and
+refuses it only for credits (`InsufficientCredit: required 10,000, available 0`). In other words the
+only unverified link in the chain is the one that needs a funded key.
 
 ## Traction (80% of the score) — what is true today
 

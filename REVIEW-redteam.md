@@ -69,6 +69,14 @@
 
 - 빌드 스크립트가 링커 부재를 감지해 `GARIM_CC`(예: `zig cc`)를 안내. 이 환경에서는 zig로 실제 빌드/테스트 통과.
 
+### RT-21 · `TenantClient`에 `baseUrl` 누락 — **수정 완료(실기로 발견)**
+
+- **재현**: 임시 키로 실제 testnet에 붙여 `tenant.me()` 호출 → `TenantClient.executeControl requires config field(s): baseUrl`.
+- **영향**: 이대로였다면 키를 받은 뒤 `bootstrap.ts`가 계약 등록 단계에서 바로 실패했을 것이다. 문서 예제에는 `baseUrl`이 생략돼 있어 정적 검토로는 놓치기 쉬웠다.
+- **수정**: `src/lib/t3n.ts`에서 `baseUrl: NODE_URLS[e]`를 넘긴다.
+- **검증**: 임시 키로 testnet 인증 → tenant control 호출 → 등록 시도까지 도달해 `InsufficientCredit (required=10,000,000,000, available=0)` 응답 확인. 즉 **인증·요청 형식·노드 라우팅은 실제로 동작**하고, 남은 변수는 크레딧뿐이다.
+- **부수 발견**: 계약 등록 1회 비용은 10,000 크레딧. claim 페이지의 테스트 크레딧으로 충당되며, 그랜트 캠페인 코드가 있으면 더 받는다.
+
 ### RT-15 · 재등록 시 contract_id가 바뀌어 KV ACL이 깨짐 — **수정 완료**
 
 - `bootstrap.ts`가 등록 직후 반환된 id로 `garim_stats` 맵 ACL을 생성/이동. 이미 등록된 버전이면 ACL을 건드리지 않고 경고만 남긴다(노드가 tail→id 조회를 제공하지 않기 때문).
