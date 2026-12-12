@@ -178,13 +178,13 @@ TOTAL = _acc
 
 hero = load("stills/hero.png")   # captured by capture_stills.py
 hero_close = load("stills/hero_close.png")
-orig_panel = load("stills2/original_panel.png")
-res_panel = load("stills2/result_panel.png")
-masked = load("stills2/masked_contract.png").crop((0, 0, 948, 612))
-proof = load("stills2/proof.png")
-masked_csv = load("stills2/masked_csv.png")
-verdict_csv = load("stills2/verdict_csv.png")
-rules = load("stills2/rules_table.png")
+orig_panel = load("stills/original_panel.png")
+res_panel = load("stills/result_panel.png")
+masked = load("stills/masked_contract.png").crop((0, 0, 948, 612))
+proof = load("stills/proof.png")
+masked_csv = load("stills/masked_csv.png")
+verdict_csv = load("stills/verdict_csv.png")
+rules = load("stills/rules_table.png")
 playground = load("stills/playground.png")
 
 check_out = open(os.path.join(ROOT, "logs/check.ansi")).read()

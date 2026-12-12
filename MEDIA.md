@@ -41,6 +41,7 @@ media/build.py            # 1920x1080 frames: cards, terminal animation, subtitl
 media/assemble.sh         # concat + narration mix + loudnorm (-16 LUFS)
 media/logs/check.ansi     # the exact CLI output used on screen
 media/logs/world.txt      # the exact world.wit block
+media/narrate.py          # the seven Korean narration lines
 ```
 
 Requirements: `python3` with Pillow, Playwright + Chromium, ffmpeg, `edge-tts`.
@@ -52,8 +53,9 @@ To re-render after the TEE key is set:
 ```bash
 cd media
 python3 capture_stills.py        # fresh live-site screenshots (TEE badge included)
+python3 narrate.py               # narration tracks (edge-tts)
 python3 build.py                 # all seven scenes
-bash assemble.sh                 # → video/garim-demo-1m58.mp4
+sh assemble.sh                   # → ../video/garim-demo-1m58.mp4
 ```
 
 ## Notes for the submission form
