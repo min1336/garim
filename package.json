@@ -14,7 +14,9 @@
     "register": "tsx scripts/register-contract.ts",
     "bootstrap": "tsx scripts/bootstrap.ts",
     "smoke": "tsx scripts/smoke.ts",
-    "mcp": "tsx mcp/server.ts"
+    "mcp": "tsx mcp/server.ts",
+    "attach": "tsx scripts/attach.ts",
+    "evidence": "tsx scripts/evidence.ts"
   },
   "dependencies": {
     "@terminal3/t3n-sdk": "^5.47.1",

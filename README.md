@@ -84,6 +84,20 @@ npm run dev                   # http://localhost:3000
 
 Without `T3N_API_KEY` the app runs the **local engine** — same code path, same goldens — and every surface says so: the badge under the result reads `로컬 엔진 실행` and the API returns `runtime: "local"` with the reason. Nothing pretends a local run was confidential. The deployment at <https://garim-theta.vercel.app> does have a key, so the same build reports `TEE enclave 실행` and `runtime: "tee"` with the registered contract and the calling DID under every result.
 
+### Attach it to your own DID (one command, no Rust)
+
+The author's DID is not the adoption unit — yours is. Claim a free key at
+<https://www.terminal3.io/claim-page> and run:
+
+```bash
+T3N_API_KEY=0x... npx tsx scripts/attach.ts   # or: npm run attach
+```
+
+It prints the DID you are, registers the prebuilt contract (`tee/contract/dist/garim_contract.wasm`,
+262 KB) under `z:<your-tid>:garim`, runs one real document through the enclave, and fails if the
+run fell back to the local engine. Each developer who runs it is a distinct DID with distinct usage
+in the tenant ledger — `npm run evidence` prints those rows back.
+
 ### CLI
 
 ```bash

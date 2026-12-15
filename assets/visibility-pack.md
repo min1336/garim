@@ -1,7 +1,13 @@
 # Visibility pack — Visibility 20%
 
-Copy-paste ready. Post in this order: TG first (feedback), then X, then the Korean write-up.
-Tag `@terminal3io` on X so they can amplify.
+Copy-paste ready (2026-12-15, TEE 실행 반영). Post in this order: TG first (feedback), then X,
+then the Korean write-up. Tag `@terminal3io` on X so they can amplify.
+
+**Links to paste everywhere**
+- Live: https://garim-theta.vercel.app
+- Repo: https://github.com/min1336/garim
+- Demo (1:58, unlisted): https://youtu.be/BGg62t4kB_U
+- Contract: `z:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9:garim` (id 1298)
 
 ---
 
@@ -15,9 +21,13 @@ Tag `@terminal3io` on X so they can amplify.
 > `logging`, `kv-store` — **no HTTP** — so the plaintext has no exit. `cargo test` + `npm test`
 > share the same goldens, so the Rust contract and the TS engine can't drift.
 >
-> `scan` / `redact` / `my-stats` / `forget` (erasure refuses delegated callers and audits itself).
+> It's deployed and actually running in the enclave: contract id **1298** on testnet, and the site
+> executes every request inside it (`runtime: "tee"` in the API, badge under each result naming the
+> contract and the calling DID). `scan` / `redact` / `my-stats` / `forget` — erasure refuses
+> delegated callers and audits itself.
 >
-> Repo: <link> · Live: https://garim-theta.vercel.app
+> Repo: https://github.com/min1336/garim · Live: https://garim-theta.vercel.app
+> Demo: https://youtu.be/BGg62t4kB_U
 > Would love a hard look at the WIT world and the `forget` semantics — that's where I'd attack it.
 
 ---
@@ -50,12 +60,14 @@ It's not a wrapper with a badge:
 • Web — paste, get a shareable copy + an audit line with counts, never values
 
 **5/**
-What's honest about it: the live demo runs the local engine until my T3N key is issued (the badge
-says so — it never pretends). And names are only masked after a label or a table header, because a
-false mask is worse than a missed one.
+Live proof on @terminal3io testnet: contract id 1298, registered under
+`z:d3215f1e…:garim`. Every request on the deployed site runs inside it — `runtime: "tee"`, and the
+badge under the result names the contract id and the calling DID. The tenant's activity ledger shows
+each redact with its finding count, never the values.
 
 Live: https://garim-theta.vercel.app
-Repo: <link>
+Repo: https://github.com/min1336/garim
+Demo: https://youtu.be/BGg62t4kB_U
 
 ---
 
@@ -74,8 +86,9 @@ Repo: <link>
 import하지 않습니다. 원문을 밖으로 보내는 코드가 애초에 로드될 수 없습니다. 컴파일된 WASM에 HTTP
 import 문자열이 없는지 테스트가 검사합니다.
 
-웹 데모(링크)에서는 원문이 요청 본문으로 서버를 거칩니다. 그건 숨기지 않고 페이지에 적어 뒀습니다.
-서버조차 신뢰하고 싶지 않다면 CLI로 내 PC에서 계약을 직접 호출하면 됩니다.
+지금 데모 사이트(링크)는 실제로 그 계약 안에서 돕니다. 결과 아래 배지에 계약 id(1298)와 호출한
+DID가 찍히고, API는 `runtime: "tee"`로 응답합니다. 서버조차 신뢰하고 싶지 않다면 CLI로 내 PC에서
+계약을 직접 호출하면 됩니다.
 
 터미널에서: `garim check ./docs/*.txt` — 개인정보가 있으면 종료코드 1. CI에 걸어 두면 커밋 단계에서
 막힙니다. 에이전트에게는 MCP 도구로 같은 계약을 쥐여 줍니다.
@@ -89,6 +102,7 @@ import 문자열이 없는지 테스트가 검사합니다.
 
 - [ ] TG post with the repo link (ask for a hard look at WIT + `forget`)
 - [ ] X thread with `@terminal3io` tagged, pin the last post
+- [ ] `@terminal3io` 팔로우 (Visibility가 여기서 갈립니다)
 - [ ] Korean write-up published, link back to the demo
 - [ ] Reply to every comment within a day — impressions matter less than thread depth
-- [ ] Screenshot the activity log (`getActivityLog`) before/after; it is the traction evidence
+- [x] Activity-log evidence collected → `evidence/activity.json` (`scripts/evidence.ts`)

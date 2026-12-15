@@ -15,6 +15,7 @@ import { join } from "node:path";
 import { CONTRACT_TAIL, currentVersion, ensureStatsMap, isConfigured, registerContract, status } from "../src/lib/t3n";
 
 const WASM_CANDIDATES = [
+  "tee/contract/dist/garim_contract.wasm",
   "tee/contract/target/wasm32-wasip2/release/garim_contract.wasm",
   "../tee/contract/target/wasm32-wasip2/release/garim_contract.wasm",
 ];
