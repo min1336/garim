@@ -95,8 +95,14 @@ T3N_API_KEY=0x... npx tsx scripts/attach.ts   # or: npm run attach
 
 It prints the DID you are, registers the prebuilt contract (`tee/contract/dist/garim_contract.wasm`,
 262 KB) under `z:<your-tid>:garim`, runs one real document through the enclave, and fails if the
-run fell back to the local engine. Each developer who runs it is a distinct DID with distinct usage
-in the tenant ledger — `npm run evidence` prints those rows back.
+run fell back to the local engine. Each *person* who runs it is a distinct DID with its own usage in
+the ledger — `npm run evidence` prints those rows back.
+
+One thing worth knowing before you try it: a second key claimed from the same signed-in account
+resolves to the **same** DID. Distinct DIDs come from distinct identities — another developer, or an
+agent DID the platform provisions for you (`createDelegatedAgent`, or an org-owned agent created with
+`createAgent` and funded through `fundAgent`). `scripts/agent-delegation.ts` shows the owner-side
+grant and the agent-side call for the org-owned path.
 
 ### CLI
 

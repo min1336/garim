@@ -1,23 +1,23 @@
 {
  "summary": {
-  "collected_at": "2026-12-15T06:53:43.496Z",
+  "collected_at": "2026-12-15T07:14:58.386Z",
   "environment": "testnet",
   "tenant_did": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
   "contract": "z:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9:garim",
   "balance": {
-   "available": 17158789088,
+   "available": 16059110869,
    "reserved": 0,
    "last_settled_seq_no": 0,
-   "version": 13,
+   "version": 21,
    "credit_exhausted": false,
    "storage_deposit": 0
   },
   "usage": {
    "balance": {
-    "available": 17158789088,
+    "available": 16059110869,
     "reserved": 0,
     "last_settled_seq_no": 0,
-    "version": 13,
+    "version": 21,
     "credit_exhausted": false,
     "storage_deposit": 0
    },
@@ -25,35 +25,38 @@
   },
   "org_usage": null,
   "ledger": {
-   "rows": 13,
+   "rows": 25,
    "unique_actors": [
     "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9"
    ],
    "by_actor": {
-    "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9": 13
+    "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9": 25
    },
    "by_function": {
-    "redact": 8,
-    "map-create": 1,
-    "contract-register": 1,
-    "tenant-self-admit": 1,
-    "user-upsert": 1,
-    "get-profile": 1
+    "redact": 14,
+    "member-delegation-update": 1,
+    "member-delegation-get": 1,
+    "tenant-self-admit": 2,
+    "user-upsert": 2,
+    "get-profile": 2,
+    "contract-register": 2,
+    "map-create": 1
    },
    "by_outcome": {
-    "success": 12,
-    "error": 1
+    "success": 23,
+    "error": 2
    },
    "by_contract": {
-    "z:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9:garim": 8,
-    "tee:tenant/contracts": 2,
-    "tee:admin/contracts": 1,
-    "tee:user/contracts": 2
+    "z:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9:garim": 14,
+    "tee:authorisations/contracts": 2,
+    "tee:admin/contracts": 2,
+    "tee:user/contracts": 4,
+    "tee:tenant/contracts": 3
    },
    "newest": {
-    "seq_no": 454009,
-    "hash": "d3b24ef62ffd0e5b98db124f86e4675cd3e6d774d3f14dd54f15b26e508d57b1",
-    "timestamp_ms": 1797317102583,
+    "seq_no": 454489,
+    "hash": "c264f70e183b85eb62bd0c7e5035105e933a4f4ff4cb8485fa8bf0c7d8f4bbe9",
+    "timestamp_ms": 1797318885283,
     "caller_type": "human",
     "actor": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
     "on_behalf_of": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
@@ -62,9 +65,9 @@
     "function": "redact",
     "outcome": "success",
     "custom": {
-     "findings": "15",
+     "findings": "8",
      "garim_op": "redact",
-     "score": "100",
+     "score": "96",
      "status": "masked"
     }
    },
@@ -83,6 +86,186 @@
   }
  },
  "entries": [
+  {
+   "seq_no": 454489,
+   "hash": "c264f70e183b85eb62bd0c7e5035105e933a4f4ff4cb8485fa8bf0c7d8f4bbe9",
+   "timestamp_ms": 1797318885283,
+   "caller_type": "human",
+   "actor": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "on_behalf_of": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "org": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "contract": "z:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9:garim",
+   "function": "redact",
+   "outcome": "success",
+   "custom": {
+    "findings": "8",
+    "garim_op": "redact",
+    "score": "96",
+    "status": "masked"
+   }
+  },
+  {
+   "seq_no": 454483,
+   "hash": "7076e8c852ceb1e5cc2a70562246b023d69f29498cffc42c6fbe3d364e5cbf27",
+   "timestamp_ms": 1797318883986,
+   "caller_type": "human",
+   "actor": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "on_behalf_of": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "org": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "contract": "tee:authorisations/contracts",
+   "function": "member-delegation-update",
+   "outcome": "success"
+  },
+  {
+   "seq_no": 454480,
+   "hash": "92b7b2728c84051b778f808155e7deceb6d135b289dfeb65d1e92184981f2110",
+   "timestamp_ms": 1797318883283,
+   "caller_type": "human",
+   "actor": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "on_behalf_of": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "org": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "contract": "tee:authorisations/contracts",
+   "function": "member-delegation-get",
+   "outcome": "success"
+  },
+  {
+   "seq_no": 454469,
+   "hash": "85d3fd5bdf5a7f094608f3e9ed40ae71ec76dfc8bda433ddc4cf7bfa435adf7c",
+   "timestamp_ms": 1797318855683,
+   "caller_type": "human",
+   "actor": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "on_behalf_of": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "org": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "contract": "tee:admin/contracts",
+   "function": "tenant-self-admit",
+   "outcome": "success"
+  },
+  {
+   "seq_no": 454468,
+   "hash": "4ab713aee3fc3b25d969141caef0bbefdcf8fddbdc0363852483b90d9c1f139f",
+   "timestamp_ms": 1797318855683,
+   "caller_type": "human",
+   "actor": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "on_behalf_of": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "org": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "contract": "tee:user/contracts",
+   "function": "user-upsert",
+   "outcome": "success"
+  },
+  {
+   "seq_no": 454462,
+   "hash": "757c00e6ecdf56ef66976a961e93c3518851bf9da527edc3a424ee48ef8cc18a",
+   "timestamp_ms": 1797318850186,
+   "caller_type": "human",
+   "actor": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "on_behalf_of": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "org": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "contract": "tee:user/contracts",
+   "function": "get-profile",
+   "outcome": "success"
+  },
+  {
+   "seq_no": 454458,
+   "hash": "10d94945f6923d00c983daf2f4439eff5b2a25db0e4ef9060e76a6aab7696b02",
+   "timestamp_ms": 1797318814383,
+   "caller_type": "human",
+   "actor": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "on_behalf_of": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "org": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "contract": "z:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9:garim",
+   "function": "redact",
+   "outcome": "success",
+   "custom": {
+    "findings": "8",
+    "garim_op": "redact",
+    "score": "96",
+    "status": "masked"
+   }
+  },
+  {
+   "seq_no": 454452,
+   "hash": "bcc6559f156e5c0f77076820f10839e133607bddd25677329408cc98579b637e",
+   "timestamp_ms": 1797318813504,
+   "caller_type": "human",
+   "actor": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "on_behalf_of": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "org": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "contract": "tee:tenant/contracts",
+   "function": "contract-register",
+   "outcome": "error"
+  },
+  {
+   "seq_no": 454285,
+   "hash": "e40a4e305b4ee82e5f3e0e8ff9d8ccd25ffd918a42ce874e7aa3ac579fc096f3",
+   "timestamp_ms": 1797317958183,
+   "caller_type": "human",
+   "actor": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "on_behalf_of": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "org": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "contract": "z:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9:garim",
+   "function": "redact",
+   "outcome": "success",
+   "custom": {
+    "findings": "8",
+    "garim_op": "redact",
+    "score": "96",
+    "status": "masked"
+   }
+  },
+  {
+   "seq_no": 454267,
+   "hash": "9eea1208e8772762724bcb6ff3bf87a0302b1defcbcc58b26f3432b32f0d1621",
+   "timestamp_ms": 1797317954983,
+   "caller_type": "human",
+   "actor": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "on_behalf_of": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "org": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "contract": "z:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9:garim",
+   "function": "redact",
+   "outcome": "success",
+   "custom": {
+    "findings": "8",
+    "garim_op": "redact",
+    "score": "96",
+    "status": "masked"
+   }
+  },
+  {
+   "seq_no": 454260,
+   "hash": "b12fa7dacff6ce25f21f508b02e5693c463fa756a82b203267a6e78c94268ce3",
+   "timestamp_ms": 1797317952183,
+   "caller_type": "human",
+   "actor": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "on_behalf_of": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "org": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "contract": "z:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9:garim",
+   "function": "redact",
+   "outcome": "success",
+   "custom": {
+    "findings": "8",
+    "garim_op": "redact",
+    "score": "96",
+    "status": "masked"
+   }
+  },
+  {
+   "seq_no": 454254,
+   "hash": "b5ec8c350296e2601ce0fb8112cbf7139ccd6a9f6a2b30560a87c8296c65bf1e",
+   "timestamp_ms": 1797317951083,
+   "caller_type": "human",
+   "actor": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "on_behalf_of": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "org": "did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9",
+   "contract": "z:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9:garim",
+   "function": "redact",
+   "outcome": "success",
+   "custom": {
+    "findings": "8",
+    "garim_op": "redact",
+    "score": "96",
+    "status": "masked"
+   }
+  },
   {
    "seq_no": 454009,
    "hash": "d3b24ef62ffd0e5b98db124f86e4675cd3e6d774d3f14dd54f15b26e508d57b1",

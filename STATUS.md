@@ -27,8 +27,12 @@
    `handoffs/🤖-terminal-3-최종-제출/DORAHACKS-SUBMIT.md` §3 (TEE 실행 반영본).
 2. **가시성 실행** (`assets/visibility-pack.md`): `@terminal3io` 팔로우, TG(`@terminal3developer`)
    참여·게시, X 스레드. X·TG는 계정 연결이 없어 사용자가 직접 게시해야 함.
-3. **Traction 확대**: 개발자/에이전트별 고유 DID 온보딩(`assets/onboarding.md`).
-   에이전트 DID는 claim-page에서 별도 키를 받아 member delegation으로 붙인다.
+3. **Traction 확대**: 개발자/에이전트별 고유 DID 온보딩(`assets/onboarding.md`, `npm run attach`).
+   실측 결과 **같은 계정으로 claim-page에서 키를 한 번 더 받아도 DID는 동일**하다(2026-12-15 확인,
+   ledger actor 1개). 고유 DID를 늘리는 경로는 (a) 다른 개발자가 자기 계정으로 attach,
+   (b) `createDelegatedAgent`로 만드는 에이전트 DID, (c) org `createAgent` + `fundAgent`(조직 잔액 필요).
+   `scripts/agent-delegation.ts`에 owner grant·agent 호출 경로를 넣어 두었고, agent 키는 금고
+   `T3N_AGENT_KEY`(같은 DID)에 있다.
 4. `--policy strict` 모드·PDF 파싱은 피드백에 따라.
 
 ## 알려진 한계
