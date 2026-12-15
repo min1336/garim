@@ -12,3 +12,8 @@ next-env.d.ts
 .DS_Store
 
 video/
+
+media/build/
+media/audio/
+media/stills/
+media/check/

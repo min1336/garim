@@ -82,7 +82,7 @@ npm test                      # 17 TS tests + 7 Rust tests
 npm run dev                   # http://localhost:3000
 ```
 
-Without `T3N_API_KEY` the app runs the **local engine** — same code path, same goldens — and every surface says so: the badge under the result reads `로컬 엔진 실행` and the API returns `runtime: "local"` with the reason. Nothing pretends a local run was confidential.
+Without `T3N_API_KEY` the app runs the **local engine** — same code path, same goldens — and every surface says so: the badge under the result reads `로컬 엔진 실행` and the API returns `runtime: "local"` with the reason. Nothing pretends a local run was confidential. The deployment at <https://garim-theta.vercel.app> does have a key, so the same build reports `TEE enclave 실행` and `runtime: "tee"` with the registered contract and the calling DID under every result.
 
 ### CLI
 

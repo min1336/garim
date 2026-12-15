@@ -265,16 +265,16 @@ def sc_s3a(t, base):
         d.line((x0 + panel.width - 2, ny + nh // 2, x0 + panel.width + 56, ny + nh // 2), fill=ACCENT, width=2)
     cx = x0 + panel.width + 90
     d.text((cx, ny - 96), "실행 위치", font=F(KOR, 22), fill=SUBINK)
-    d.text((cx, ny - 62), "로컬 엔진 실행", font=F(KOR, 42), fill=INK)
-    d.text((cx, ny + 4), "TEE 키가 없어 로컬 엔진으로 실행 — 숨기지 않고 표시", font=F(KOR, 21), fill=SUBINK)
+    d.text((cx, ny - 62), "TEE enclave 실행", font=F(KOR, 42), fill=INK)
+    d.text((cx, ny + 4), "Terminal 3 testnet의 등록된 계약 안에서 실행 — 실제 호출", font=F(KOR, 21), fill=SUBINK)
     d.text((cx, ny + 42), "마스킹 검증 1회 · 잔여 0건 · 8개 항목 제거", font=F(KOR, 21), fill=SUBINK)
-    rows = [("TEE 키가 등록되면", "이 자리에 ‘TEE enclave 실행’이 찍힙니다"),
-            ("같은 빌드, 같은 코드 경로", "키만 들어오면 실행 위치가 enclave로 바뀝니다")]
-    yy = ny + 130
+    rows = [("contract id 1298", "z:d3215f1…:garim (wasm 262 KB)"),
+            ("감사 기록", "값이 아니라 건수만 — enclave가 직접 남깁니다")]
+    yy = ny + 92
     for head, body in rows:
         d.text((cx, yy), head, font=F(KOR, 21), fill=ACCENT)
-        d.text((cx, yy + 32), body, font=F(KOR, 21), fill=SUBINK)
-        yy += 92
+        d.text((cx, yy + 30), body, font=F(KOR, 21), fill=SUBINK)
+        yy += 76
     return base
 
 # ---- s3b: terminal (world.wit + npm test)
@@ -386,8 +386,8 @@ SUBTITLES = {
            [(9.6, 21.4), ["Only what a human needs to verify survives.",
                           "The rest cannot be recovered."]],
            [(22.2, 27.4), ["The copy carries no original text."]]],
-    "s3a": [[(0.6, 11.2), ["Where it actually ran is printed under the result.",
-                           "Before the TEE key is issued, the badge says so."]]],
+    "s3a": [[(0.6, 11.2), ["Where it actually ran is printed under the result —",
+                           "inside a registered Terminal 3 TEE contract, id 1298."]]],
     "s3b": [[(1.2, 8.4), ["The contract imports tenant-context, logging, kv-store —",
                            "and no HTTP interface at all."]],
             [(8.8, 15.9), ["A component that cannot import HTTP cannot make an outbound call. 268 KB."]]],

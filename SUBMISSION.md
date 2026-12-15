@@ -2,10 +2,10 @@
 
 **Project:** 가림 (Garim) — a TEE-bound privacy gate for AI agents and the people who feed them
 **Live:** https://garim-theta.vercel.app
-**Repo:** https://github.com/min1336/garim *(public push pending — see "What is not done yet")*
+**Repo:** https://github.com/min1336/garim (public, Apache-2.0)
 **Demo video:** `video/garim-demo-1m58.mp4` — 1:58, 1080p30, real screen captures +
 real CLI/MCP output, Korean narration with English subtitles (see `MEDIA.md`).
-Hosting link pending: DoraHacks takes the video as a URL.
+Hosting: https://youtu.be/BGg62t4kB_U (unlisted — DoraHacks takes the video as a URL).
 **License:** Apache-2.0 · **Solo developer:** 김민혁 (min1336)
 
 ---
@@ -127,15 +127,31 @@ a Korean write-up on the 법적 리스크 framing, and onboarding sessions with 
 | Judging | Traction 80% (credits consumed across unique DIDs + dashboard proof), Visibility 20% |
 | Deadline | 2026-12-24 15:59 UTC = 2026-12-25 00:59 KST |
 
+## Verified on the live testnet (2026-12-15)
+
+These are the platform's numbers, not ours. Reproduce with `npx tsx scripts/evidence.ts`
+(it writes `evidence/activity.json`).
+
+| Fact | Value |
+| --- | --- |
+| Tenant DID | `did:t3n:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9` |
+| Registered contract | `z:d3215f1eee8a96e8f3b9fa3d22fc881c447890d9:garim`, contract id **1298**, wasm 262 KB |
+| Deployment | `https://garim-theta.vercel.app` — `/api/status` returns `configured:true`, `/api/redact` returns `runtime:"tee"` |
+| Ledger at collection | 13 dispatches, 8 of them `redact` on the garim contract, `success` on every contract call |
+| Labels written by each redact | `findings`, `score`, `status` — counts, never values (e.g. `findings=15 score=100 status=masked`) |
+| Balance after registration + calls | `available: 17,158,789,088` credit units, `credit_exhausted: false` |
+
+`scripts/smoke.ts` pushes three real documents through the enclave end to end and fails if any
+run falls back to the local engine. A judge can repeat it with their own key.
+
 ## What is not done yet (stated up front)
 
-- **The enclave key is not in this deployment** — the live site currently runs the local engine and
-  labels itself as such. The moment the key is issued, the same build runs in the TEE; nothing else
-  changes.
-- **The GitHub push is pending** — the repository is committed locally and ready; the public push is
-  a decision for the account owner, not something an agent should do unilaterally.
 - **Per-end-user DIDs** need a first-party OAuth client registered by Terminal 3 (the `UserSession`
-  flow). Until then, per-developer DIDs via the CLI are the adoption unit.
+  flow). Until then, per-developer DIDs via the CLI and per-agent DIDs with member delegation are
+  the adoption unit.
+- **PDF/DOCX parsing** still happens outside the contract; text goes in, text comes out.
+- **Credit headroom is finite** — one registration plus calls come out of the same sandbox grant,
+  and the app falls back to the local engine (and says so) when it runs out.
 
 ## Team
 

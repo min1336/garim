@@ -4,7 +4,7 @@
 #   sh assemble.sh   ->  ../video/garim-demo-1m58.mp4
 set -e
 cd "$(dirname "$0")"
-printf "file 'build/s1.mp4'\nfile 'build/s2.mp4'\nfile 'build/s3a.mp4'\nfile 'build/s3b.mp4'\nfile 'build/s4.mp4'\nfile 'build/s5.mp4'\nfile 'build/s6.mp4'\n" > build/list.txt
+printf "file 's1.mp4'\nfile 's2.mp4'\nfile 's3a.mp4'\nfile 's3b.mp4'\nfile 's4.mp4'\nfile 's5.mp4'\nfile 's6.mp4'\n" > build/list.txt
 ffmpeg -y -v error -f concat -safe 0 -i build/list.txt -c copy build/video.mp4
 ffmpeg -y -v error -i build/video.mp4 \
   -i audio/s1.mp3 -i audio/s2.mp3 -i audio/s3a.mp3 -i audio/s3b.mp3 -i audio/s4.mp3 -i audio/s5.mp3 -i audio/s6.mp3 \

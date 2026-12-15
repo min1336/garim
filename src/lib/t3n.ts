@@ -114,6 +114,11 @@ export function nodeUrl(): string {
   return urls[e];
 }
 
+/** Session handle for scripts that need the raw SDK client (evidence, balances). */
+export async function session(): Promise<{ client: T3nClient; tenant: TenantClient; tenantDid: string; contract: string }> {
+  return connect();
+}
+
 export async function status(): Promise<TeeStatus> {
   if (!isConfigured()) return { configured: false, reason: "no_key", env: env() };
   try {
